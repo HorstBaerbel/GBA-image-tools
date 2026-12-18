@@ -5,18 +5,22 @@
 #include <cstdint>
 
 /// @brief Reads and write delta motion vectors using a lookup table:
-/// - Contains the closest pixels in a radius of about +-12 pixels
-/// - '0'+5 bit code: 32 closest vectors, range ~[-2,2]
-/// - '1'+9 bit code: vectors 17-511, range ~[-12,12]
+/// Contains the closest pixels in a radius of about +-9 pixels
+/// '00'        : vector #0        [ 0,0]
+/// '01' + 3 bit: Vectors #1-8     [-1,1]
+/// '10' + 5 bit: Vectors #9-40   ~[-3,3]
+/// '11' + 8 bit: Vectors #41-296 ~[-9,9]
 namespace MotionVectors
 {
-    static constexpr int32_t DeltaMinComponent = -12; // Absolute min. component value for x and y
-    static constexpr int32_t DeltaMaxComponent = 12;  // Absolute max. component value for x and y
+    static constexpr int32_t DeltaMinComponent = -9; // Absolute min. component value for x and y
+    static constexpr int32_t DeltaMaxComponent = 9;  // Absolute max. component value for x and y
 
-    static constexpr uint32_t DeltaShortCodePrefix = 0; // Prefix for short delta vector codes
-    static constexpr uint32_t DeltaShortCodeLength = 5; // Length of short delta vector codes
-    static constexpr uint32_t DeltaLongCodePrefix = 1;  // Prefix for long delta vector codes
-    static constexpr uint32_t DeltaLongCodeLength = 9;  // Length of long delta vector codes
+    static constexpr uint32_t DeltaPrefixZero = 0b00;                                // Prefix for zero delta vector
+    static constexpr uint32_t DeltaPrefix3bit = 0b01;                                // Prefix for 3-bit delta vectors
+    static constexpr uint32_t DeltaPrefix5bit = 0b10;                                // Prefix for 5-bit delta vectors
+    static constexpr uint32_t DeltaPrefix8bit = 0b11;                                // Prefix for 8-bit delta vectors
+    static constexpr uint32_t DeltaMaxCodeLength = 10;                               // Maximum delta vector code length
+    static constexpr uint32_t DeltaNrOfVectors = 1 + (1 << 3) + (1 << 5) + (1 << 8); // Number of delta vectors
 
     struct DeltaVector
     {
@@ -25,7 +29,7 @@ namespace MotionVectors
     };
 
     /// @brief Decode table that maps an index to a delta vector
-    extern const DeltaVector DeltaVectors[1 << DeltaLongCodeLength];
+    extern const DeltaVector DeltaVectors[DeltaNrOfVectors];
 
     /// Writes the a motion vector delta to the bit stream
     auto writeMotionDelta(Bitstream::Writer &bw, uint32_t index) -> void;

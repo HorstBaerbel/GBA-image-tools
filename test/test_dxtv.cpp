@@ -34,7 +34,7 @@ static constexpr float ImageQualityDXT4x4 = 99;
 TEST_SUITE("DXTV")
 
 /// @brief Encode/decode single 8x8 block as DXTV
-auto testEncodeBlock(const Image::Frame &data, const float quality, const float allowedPsnr, bool swapToBGR) -> void
+static auto testEncodeBlock(const Image::Frame &data, const float quality, const float allowedPsnr, bool swapToBGR) -> void
 {
     // input image
     const auto size = data.info.size;
@@ -69,7 +69,7 @@ auto testEncodeBlock(const Image::Frame &data, const float quality, const float 
 }
 
 /// @brief Encode/decode single image as DXTV
-auto testEncode(const Image::Frame &data, const float quality, const float allowedPsnr, bool swapToBGR) -> void
+static auto testEncode(const Image::Frame &data, const float quality, const float allowedPsnr, bool swapToBGR) -> void
 {
     // input image
     const auto size = data.info.size;
