@@ -3,7 +3,7 @@
     .type VIDEO_DATA, %object
     .align 2
 VIDEO_DATA:
-    .incbin "../data/video.bin"
+    .incbin "../data/tos_stereo.bin"
 VIDEO_DATA_END:
     .global VIDEO_DATA_SIZE
     .type VIDEO_DATA_SIZE, %object

@@ -101,7 +101,10 @@ LIST(APPEND VIDEO_SOURCE_FILES
 	video.cpp
 	data/video.s
 )
-set_source_files_properties(data/video.s OBJECT_DEPENDS ${CMAKE_SOURCE_DIR}/data/video.bin)
+set_source_files_properties(data/video.s OBJECT_DEPENDS ${CMAKE_SOURCE_DIR}/data/bbb_mono.bin)
+set_source_files_properties(data/video.s OBJECT_DEPENDS ${CMAKE_SOURCE_DIR}/data/bbb_stereo.bin)
+set_source_files_properties(data/video.s OBJECT_DEPENDS ${CMAKE_SOURCE_DIR}/data/tos_mono.bin)
+set_source_files_properties(data/video.s OBJECT_DEPENDS ${CMAKE_SOURCE_DIR}/data/tos_stereo.bin)
 
 # Add image source files to be converted with img2h here. Paths with spaces need escaping (\"\")
 target_img2h_file(VIDEO_DATA_FILES "font_8x8" "data/font_8x8.png" "--blackwhite=0.5 --outformat=bgr555 --tiles --prune=4")
